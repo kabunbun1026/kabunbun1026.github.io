@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時代華語 1 L7｜對話一重組練習</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #dbe4f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --chip-bg: #f8fafc;
+      --chip-hover: #e0ecff;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.98rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    .btn-white:hover {
+      background: #eef2ff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-hint {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fde68a;
+    }
+
+    .btn-hint:hover {
+      background: #fde68a;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.is-correct {
+      border-color: var(--success);
+    }
+
+    .question-card.is-wrong {
+      border-color: var(--error);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px); }
+      30% { transform: translateX(8px); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+      90% { transform: translateX(3px); }
+    }
+
+    .question-card.shake {
+      animation: shake 0.42s ease-in-out;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .q-status {
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .q-status.show {
+      display: inline-block;
+    }
+
+    .q-status.correct {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .q-status.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .answer-zone {
+      min-height: 64px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .answer-zone.has-items {
+      border-style: solid;
+      border-color: #93c5fd;
+      background: #f0f7ff;
+    }
+
+    .placeholder-text {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    .bank-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 14px;
+      min-height: 46px;
+      align-items: center;
+    }
+
+    .word-chip {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 3px;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 1.18rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      font-family: "BiauKai", "DFKai-SB", "標楷體", "Noto Sans TC", sans-serif;
+    }
+
+    .word-chip:hover {
+      background: var(--chip-hover);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .answer-zone .word-chip {
+      background: #ffffff;
+      border-color: var(--primary);
+      color: #1e3a8a;
+    }
+
+    .word-chip.dragging {
+      opacity: 0.45;
+    }
+
+    .q-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .solution-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      color: #78350f;
+      font-size: 1.05rem;
+      display: none;
+    }
+
+    .solution-box.show {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px;
+      }
+      header h1 {
+        font-size: 1.35rem;
+      }
+      .word-chip {
+        font-size: 1.08rem;
+        padding: 6px 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>第七課 對話一｜句子重組練習</h1>
+        <p>點選下方的詞彙排成正確的句子（標點符號已附在前一個詞彙後面），再點一下可移回。</p>
+      </div>
+      <div class="header-actions">
+        <div class="score-pill" id="scorePill">完成：0 / 9</div>
+        <button class="btn btn-white" id="checkAllBtn">全部檢查</button>
+        <button class="btn btn-white" id="resetAllBtn">全部重設洗牌</button>
+      </div>
+    </header>
+
+    <main id="quizContainer"></main>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        tokens: ["我們", "明天", "幾點", "去", "找", "妳的", "韓國", "朋友？"]
+      },
+      {
+        id: 2,
+        tokens: ["我們", "下午", "四點", "要", "到", "天美飯店。"]
+      },
+      {
+        id: 3,
+        tokens: ["她", "在", "那裡", "等", "我們。"]
+      },
+      {
+        id: 4,
+        tokens: ["我們", "要", "怎麼", "去？", "坐", "捷運", "還是", "坐", "公車？"]
+      },
+      {
+        id: 5,
+        tokens: ["聽說", "那家", "飯店", "不遠。"]
+      },
+      {
+        id: 6,
+        tokens: ["我想", "我們", "可以", "從", "學校", "走路", "去。"]
+      },
+      {
+        id: 7,
+        tokens: ["可是", "我", "不知道", "怎麼", "走，", "妳", "知道", "嗎？"]
+      },
+      {
+        id: 8,
+        tokens: ["我", "也", "不知道。", "我們", "可以", "先", "上網", "看地圖。"]
+      },
+      {
+        id: 9,
+        tokens: ["啊！", "上課了！", "我們", "先", "上課", "吧。"]
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      // Avoid accidental already-solved order when possible
+      if (copy.length > 1 && copy.every((item, idx) => item.text === arr[idx].text)) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+      }
+      return copy;
+    }
+
+    const state = QUESTIONS.map((q) => {
+      const indexed = q.tokens.map((text, idx) => ({ key: `${q.id}-${idx}`, text }));
+      return {
+        id: q.id,
+        target: q.tokens.join(""),
+        answer: [],
+        bank: shuffleArray(indexed),
+        status: null, // 'correct' | 'wrong' | null
+        showSolution: false
+      };
+    });
+
+    const quizContainer = document.getElementById("quizContainer");
+    const scorePill = document.getElementById("scorePill");
+
+    function updateScore() {
+      const correctCount = state.filter((s) => s.status === "correct").length;
+      scorePill.textContent = `完成：${correctCount} / ${state.length}`;
+    }
+
+    function createChip(item, qState, location, index) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "word-chip";
+      chip.textContent = item.text;
+      chip.draggable = location === "answer";
+
+      chip.addEventListener("click", () => {
+        qState.status = null;
+        if (location === "bank") {
+          const idx = qState.bank.findIndex((x) => x.key === item.key);
+          if (idx !== -1) {
+            const [moved] = qState.bank.splice(idx, 1);
+            qState.answer.push(moved);
+          }
+        } else {
+          const idx = qState.answer.findIndex((x) => x.key === item.key);
+          if (idx !== -1) {
+            const [moved] = qState.answer.splice(idx, 1);
+            qState.bank.push(moved);
+          }
+        }
+        render();
+      });
+
+      if (location === "answer") {
+        chip.addEventListener("dragstart", (e) => {
+          chip.classList.add("dragging");
+          e.dataTransfer.setData("text/plain", JSON.stringify({ qId: qState.id, fromIndex: index }));
+        });
+        chip.addEventListener("dragend", () => {
+          chip.classList.remove("dragging");
+        });
+        chip.addEventListener("dragover", (e) => {
+          e.preventDefault();
+        });
+        chip.addEventListener("drop", (e) => {
+          e.preventDefault();
+          try {
+            const data = JSON.parse(e.dataTransfer.getData("text/plain"));
+            if (data.qId === qState.id && data.fromIndex !== index) {
+              const [moved] = qState.answer.splice(data.fromIndex, 1);
+              qState.answer.splice(index, 0, moved);
+              qState.status = null;
+              render();
+            }
+          } catch (_) {}
+        });
+      }
+
+      return chip;
+    }
+
+    function playCelebrationSound() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      // Cheerful fanfare arpeggio: C5 - E5 - G5 - C6
+      const notes = [
+        { freq: 523.25, start: 0.0, dur: 0.16 },
+        { freq: 659.25, start: 0.11, dur: 0.16 },
+        { freq: 783.99, start: 0.22, dur: 0.16 },
+        { freq: 1046.5, start: 0.34, dur: 0.48 }
+      ];
+
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
+
+      // Final warm chord: E5 + G5 + C6
+      [659.25, 783.99, 1046.5].forEach((freq) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + 0.34);
+        gain.gain.setValueAtTime(0.001, now + 0.34);
+        gain.gain.exponentialRampToValueAtTime(0.1, now + 0.37);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + 0.34);
+        osc.stop(now + 0.92);
+      });
+    }
+
+    let hasCelebrated = false;
+
+    function checkAllCelebration() {
+      const allCorrect = state.every((s) => s.status === "correct");
+      if (allCorrect && !hasCelebrated) {
+        hasCelebrated = true;
+        playCelebrationSound();
+      } else if (!allCorrect) {
+        hasCelebrated = false;
+      }
+    }
+
+    function checkQuestion(qState) {
+      if (qState.bank.length > 0) {
+        qState.status = "wrong";
+        qState.justShook = true;
+        return;
+      }
+      const userSentence = qState.answer.map((x) => x.text).join("");
+      qState.status = userSentence === qState.target ? "correct" : "wrong";
+      if (qState.status === "wrong") {
+        qState.justShook = true;
+      }
+    }
+
+    function resetQuestion(qState) {
+      const allItems = [...qState.answer, ...qState.bank];
+      qState.answer = [];
+      qState.bank = shuffleArray(allItems);
+      qState.status = null;
+      qState.showSolution = false;
+    }
+
+    function render() {
+      quizContainer.innerHTML = "";
+      state.forEach((qState, idx) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+        if (qState.status === "correct") card.classList.add("is-correct");
+        if (qState.status === "wrong") card.classList.add("is-wrong");
+        if (qState.justShook) {
+          card.classList.add("shake");
+          qState.justShook = false;
+        }
+
+        // Header
+        const header = document.createElement("div");
+        header.className = "q-header";
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-badge">${idx + 1}</span><span>第 ${idx + 1} 題</span>`;
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "q-status";
+        if (qState.status === "correct") {
+          statusBadge.classList.add("show", "correct");
+          statusBadge.textContent = "✓ 答對了！";
+        } else if (qState.status === "wrong") {
+          statusBadge.classList.add("show", "wrong");
+          statusBadge.textContent = qState.bank.length > 0 ? "✗ 還有詞彙沒放進去喔" : "✗ 順序不太對，再試試看";
+        }
+
+        header.appendChild(title);
+        header.appendChild(statusBadge);
+        card.appendChild(header);
+
+        // Answer zone
+        const answerZone = document.createElement("div");
+        answerZone.className = "answer-zone" + (qState.answer.length > 0 ? " has-items" : "");
+        if (qState.answer.length === 0) {
+          const ph = document.createElement("span");
+          ph.className = "placeholder-text";
+          ph.textContent = "請依序點選下方詞彙組成句子（已放入的詞彙可拖曳調整順序）";
+          answerZone.appendChild(ph);
+        } else {
+          qState.answer.forEach((item, i) => {
+            answerZone.appendChild(createChip(item, qState, "answer", i));
+          });
+        }
+        card.appendChild(answerZone);
+
+        // Bank zone
+        const bankZone = document.createElement("div");
+        bankZone.className = "bank-zone";
+        qState.bank.forEach((item, i) => {
+          bankZone.appendChild(createChip(item, qState, "bank", i));
+        });
+        card.appendChild(bankZone);
+
+        // Controls
+        const controls = document.createElement("div");
+        controls.className = "q-controls";
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn btn-primary";
+        checkBtn.textContent = "Check";
+        checkBtn.addEventListener("click", () => {
+          checkQuestion(qState);
+          render();
+          checkAllCelebration();
+        });
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "btn btn-outline";
+        resetBtn.textContent = "Reset";
+        resetBtn.addEventListener("click", () => {
+          resetQuestion(qState);
+          hasCelebrated = false;
+          render();
+        });
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "btn btn-hint";
+        solBtn.textContent = qState.showSolution ? "Hide Answer" : "Show Answer";
+        solBtn.addEventListener("click", () => {
+          qState.showSolution = !qState.showSolution;
+          render();
+        });
+
+        controls.appendChild(checkBtn);
+        controls.appendChild(resetBtn);
+        controls.appendChild(solBtn);
+        card.appendChild(controls);
+
+        // Solution box
+        const solBox = document.createElement("div");
+        solBox.className = "solution-box" + (qState.showSolution ? " show" : "");
+        solBox.textContent = `參考解答：${qState.target}`;
+        card.appendChild(solBox);
+
+        quizContainer.appendChild(card);
+      });
+
+      updateScore();
+    }
+
+    document.getElementById("checkAllBtn").addEventListener("click", () => {
+      state.forEach(checkQuestion);
+      render();
+      checkAllCelebration();
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state.forEach(resetQuestion);
+      hasCelebrated = false;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

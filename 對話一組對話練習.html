@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時代華語 1 L7｜對話一組對話練習</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #dbe4f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --yumi: #be185d;
+      --yumi-bg: #fdf2f8;
+      --yuanzhen: #0f766e;
+      --yuanzhen-bg: #f0fdfa;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.96rem;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    .btn-white:hover {
+      background: #eef2ff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-hint {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fde68a;
+    }
+
+    .btn-hint:hover {
+      background: #fde68a;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scene-tag {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .dialogue-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .speaker-badge {
+      flex: 0 0 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.02rem;
+      border-radius: 12px;
+      padding: 8px 6px;
+      user-select: none;
+    }
+
+    .speaker-yumi {
+      background: var(--yumi-bg);
+      color: var(--yumi);
+      border: 1.5px solid #fbcfe8;
+    }
+
+    .speaker-yuanzhen {
+      background: var(--yuanzhen-bg);
+      color: var(--yuanzhen);
+      border: 1.5px solid #99f6e4;
+    }
+
+    .slot {
+      flex: 1;
+      min-height: 54px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .slot.active-target {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: #93c5fd;
+      background: #ffffff;
+    }
+
+    .slot.is-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .slot.is-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .slot.drag-over {
+      border-color: var(--primary);
+      background: #dbeafe;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-7px); }
+      30% { transform: translateX(7px); }
+      45% { transform: translateX(-5px); }
+      60% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+      90% { transform: translateX(3px); }
+    }
+
+    .slot.shake {
+      animation: shake 0.42s ease-in-out;
+    }
+
+    .slot-placeholder {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    .slot-text {
+      font-family: "BiauKai", "DFKai-SB", "標楷體", "Noto Sans TC", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .slot-icon {
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .bank-panel {
+      position: sticky;
+      top: 16px;
+    }
+
+    .bank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 120px;
+    }
+
+    .sentence-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: "BiauKai", "DFKai-SB", "標楷體", "Noto Sans TC", sans-serif;
+      font-size: 1.13rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+    }
+
+    .sentence-card:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .sentence-card.dragging {
+      opacity: 0.45;
+    }
+
+    .bank-empty {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.95rem;
+      padding: 24px 12px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+    }
+
+    .controls-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .solution-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      color: #78350f;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .solution-box.show {
+      display: block;
+    }
+
+    .solution-box p {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>第七課 對話一｜組對話練習</h1>
+        <p>根據場景與說話者，點選或拖曳右方的句子，排成完整的對話。</p>
+      </div>
+      <div class="header-actions">
+        <div class="score-pill" id="scorePill">完成：0 / 8</div>
+        <button class="btn btn-white" id="checkBtn">Check</button>
+        <button class="btn btn-white" id="resetBtn">Reset</button>
+        <button class="btn btn-hint" id="solBtn">Show Answer</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <h2 class="panel-title">
+          <span>對話內容 Dialogue</span>
+          <span style="font-size: 0.85rem; color: var(--muted); font-weight: 500;">點選已放入的句子可移回</span>
+        </h2>
+        <div id="dialogueContainer"></div>
+
+        <div class="solution-box" id="solutionBox">
+          <strong>參考對話：</strong>
+          <p>（學校的下課休息時間 Break time at school）</p>
+          <p>友美：元真，我們明天幾點去找妳的韓國朋友？</p>
+          <p>元真：我們下午四點要到天美飯店，她在那裡等我們。</p>
+          <p>友美：我們要怎麼去？坐捷運還是坐公車？</p>
+          <p>元真：聽說那家飯店不遠，我想我們可以從學校走路去。</p>
+          <p>友美：可是我不知道怎麼走，妳知道嗎？</p>
+          <p>元真：我也不知道。我們可以先上網看地圖。</p>
+          <p>（看錶）</p>
+          <p>友美：啊！上課了！我們先上課吧。</p>
+          <p>元真：好。</p>
+        </div>
+      </section>
+
+      <aside class="panel bank-panel">
+        <h2 class="panel-title">
+          <span>句子選項 Sentence Bank</span>
+          <button class="btn btn-outline" id="shuffleBankBtn" style="padding: 5px 11px; font-size: 0.85rem;">Shuffle</button>
+        </h2>
+        <div class="bank-list" id="bankContainer"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT = [
+      { type: "scene", text: "（學校的下課休息時間 Break time at school）" },
+      { type: "line", id: 0, speaker: "友美", text: "元真，我們明天幾點去找妳的韓國朋友？" },
+      { type: "line", id: 1, speaker: "元真", text: "我們下午四點要到天美飯店，她在那裡等我們。" },
+      { type: "line", id: 2, speaker: "友美", text: "我們要怎麼去？坐捷運還是坐公車？" },
+      { type: "line", id: 3, speaker: "元真", text: "聽說那家飯店不遠，我想我們可以從學校走路去。" },
+      { type: "line", id: 4, speaker: "友美", text: "可是我不知道怎麼走，妳知道嗎？" },
+      { type: "line", id: 5, speaker: "元真", text: "我也不知道。我們可以先上網看地圖。" },
+      { type: "scene", text: "（看錶）" },
+      { type: "line", id: 6, speaker: "友美", text: "啊！上課了！我們先上課吧。" },
+      { type: "line", id: 7, speaker: "元真", text: "好。" }
+    ];
+
+    const LINES = SCRIPT.filter((item) => item.type === "line");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      if (copy.length > 1 && copy.every((item, idx) => item.id === arr[idx].id)) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+      }
+      return copy;
+    }
+
+    let slots = Array(LINES.length).fill(null);
+    let slotStatus = Array(LINES.length).fill(null); // 'correct' | 'wrong' | null
+    let slotShake = Array(LINES.length).fill(false);
+    let bank = shuffleArray(LINES.map((l) => ({ id: l.id, text: l.text })));
+    let selectedSlotIndex = null;
+    let showSolution = false;
+    let hasCelebrated = false;
+
+    const dialogueContainer = document.getElementById("dialogueContainer");
+    const bankContainer = document.getElementById("bankContainer");
+    const scorePill = document.getElementById("scorePill");
+    const solutionBox = document.getElementById("solutionBox");
+    const solBtn = document.getElementById("solBtn");
+
+    function playCelebrationSound() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      const notes = [
+        { freq: 523.25, start: 0.0, dur: 0.16 },
+        { freq: 659.25, start: 0.11, dur: 0.16 },
+        { freq: 783.99, start: 0.22, dur: 0.16 },
+        { freq: 1046.5, start: 0.34, dur: 0.48 }
+      ];
+
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
+
+      [659.25, 783.99, 1046.5].forEach((freq) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + 0.34);
+        gain.gain.setValueAtTime(0.001, now + 0.34);
+        gain.gain.exponentialRampToValueAtTime(0.1, now + 0.37);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + 0.34);
+        osc.stop(now + 0.92);
+      });
+    }
+
+    function clearStatus() {
+      slotStatus = Array(LINES.length).fill(null);
+      hasCelebrated = false;
+    }
+
+    function updateScore() {
+      const correctCount = slotStatus.filter((s) => s === "correct").length;
+      scorePill.textContent = `完成：${correctCount} / ${LINES.length}`;
+    }
+
+    function placeFromBank(bankIndex, targetSlotIndex = null) {
+      let idx = targetSlotIndex;
+      if (idx === null) {
+        if (selectedSlotIndex !== null && slots[selectedSlotIndex] === null) {
+          idx = selectedSlotIndex;
+        } else {
+          idx = slots.findIndex((s) => s === null);
+        }
+      }
+      if (idx === -1 || idx === null) return;
+
+      const [picked] = bank.splice(bankIndex, 1);
+      if (slots[idx] !== null) {
+        bank.push(slots[idx]);
+      }
+      slots[idx] = picked;
+      selectedSlotIndex = null;
+      clearStatus();
+      render();
+    }
+
+    function removeFromSlot(slotIndex) {
+      if (slots[slotIndex] === null) return;
+      bank.push(slots[slotIndex]);
+      slots[slotIndex] = null;
+      selectedSlotIndex = slotIndex;
+      clearStatus();
+      render();
+    }
+
+    function render() {
+      dialogueContainer.innerHTML = "";
+
+      SCRIPT.forEach((item) => {
+        if (item.type === "scene") {
+          const tag = document.createElement("div");
+          tag.className = "scene-tag";
+          tag.textContent = item.text;
+          dialogueContainer.appendChild(tag);
+          return;
+        }
+
+        const idx = item.id;
+        const row = document.createElement("div");
+        row.className = "dialogue-row";
+
+        const badge = document.createElement("div");
+        badge.className = "speaker-badge " + (item.speaker === "友美" ? "speaker-yumi" : "speaker-yuanzhen");
+        badge.textContent = `${item.speaker}：`;
+
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        if (slots[idx]) slot.classList.add("filled");
+        if (selectedSlotIndex === idx && !slots[idx]) slot.classList.add("active-target");
+        if (slotStatus[idx] === "correct") slot.classList.add("is-correct");
+        if (slotStatus[idx] === "wrong") slot.classList.add("is-wrong");
+        if (slotShake[idx]) {
+          slot.classList.add("shake");
+          slotShake[idx] = false;
+        }
+
+        if (slots[idx]) {
+          slot.draggable = true;
+          const span = document.createElement("span");
+          span.className = "slot-text";
+          span.textContent = slots[idx].text;
+          slot.appendChild(span);
+
+          if (slotStatus[idx] === "correct") {
+            const icon = document.createElement("span");
+            icon.className = "slot-icon";
+            icon.style.color = "var(--success)";
+            icon.textContent = "✓";
+            slot.appendChild(icon);
+          } else if (slotStatus[idx] === "wrong") {
+            const icon = document.createElement("span");
+            icon.className = "slot-icon";
+            icon.style.color = "var(--error)";
+            icon.textContent = "✗";
+            slot.appendChild(icon);
+          }
+
+          slot.addEventListener("click", () => removeFromSlot(idx));
+          slot.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text/plain", JSON.stringify({ source: "slot", index: idx }));
+          });
+        } else {
+          const ph = document.createElement("span");
+          ph.className = "slot-placeholder";
+          ph.textContent = selectedSlotIndex === idx ? "請從右方點選句子放入這格..." : "點選右方句子，或拖曳到此處";
+          slot.appendChild(ph);
+
+          slot.addEventListener("click", () => {
+            selectedSlotIndex = selectedSlotIndex === idx ? null : idx;
+            render();
+          });
+        }
+
+        slot.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          slot.classList.add("drag-over");
+        });
+        slot.addEventListener("dragleave", () => {
+          slot.classList.remove("drag-over");
+        });
+        slot.addEventListener("drop", (e) => {
+          e.preventDefault();
+          slot.classList.remove("drag-over");
+          try {
+            const data = JSON.parse(e.dataTransfer.getData("text/plain"));
+            if (data.source === "bank") {
+              placeFromBank(data.index, idx);
+            } else if (data.source === "slot" && data.index !== idx) {
+              const temp = slots[idx];
+              slots[idx] = slots[data.index];
+              slots[data.index] = temp;
+              clearStatus();
+              render();
+            }
+          } catch (_) {}
+        });
+
+        row.appendChild(badge);
+        row.appendChild(slot);
+        dialogueContainer.appendChild(row);
+      });
+
+      // Render bank
+      bankContainer.innerHTML = "";
+      if (bank.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "bank-empty";
+        empty.textContent = "所有句子都已放入對話中，請按上方 Check 檢查答案！";
+        bankContainer.appendChild(empty);
+      } else {
+        bank.forEach((item, bIdx) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "sentence-card";
+          card.textContent = item.text;
+          card.draggable = true;
+
+          card.addEventListener("click", () => placeFromBank(bIdx));
+          card.addEventListener("dragstart", (e) => {
+            card.classList.add("dragging");
+            e.dataTransfer.setData("text/plain", JSON.stringify({ source: "bank", index: bIdx }));
+          });
+          card.addEventListener("dragend", () => {
+            card.classList.remove("dragging");
+          });
+
+          bankContainer.appendChild(card);
+        });
+      }
+
+      solutionBox.classList.toggle("show", showSolution);
+      solBtn.textContent = showSolution ? "Hide Answer" : "Show Answer";
+      updateScore();
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      let allCorrect = true;
+      LINES.forEach((line, idx) => {
+        if (slots[idx] && slots[idx].text === line.text) {
+          slotStatus[idx] = "correct";
+          slotShake[idx] = false;
+        } else {
+          slotStatus[idx] = "wrong";
+          slotShake[idx] = true;
+          allCorrect = false;
+        }
+      });
+      render();
+      if (allCorrect && !hasCelebrated) {
+        hasCelebrated = true;
+        playCelebrationSound();
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      slots = Array(LINES.length).fill(null);
+      slotStatus = Array(LINES.length).fill(null);
+      slotShake = Array(LINES.length).fill(false);
+      bank = shuffleArray(LINES.map((l) => ({ id: l.id, text: l.text })));
+      selectedSlotIndex = null;
+      showSolution = false;
+      hasCelebrated = false;
+      render();
+    });
+
+    document.getElementById("shuffleBankBtn").addEventListener("click", () => {
+      bank = shuffleArray(bank);
+      render();
+    });
+
+    solBtn.addEventListener("click", () => {
+      showSolution = !showSolution;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
