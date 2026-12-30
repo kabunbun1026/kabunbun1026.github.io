@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第十課 句子排列練習 (102B)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #1f4e79;
+    --primary-light: #e8f1fa;
+    --accent: #f4a460;
+    --accent-dark: #c86432;
+    --success: #2e8b57;
+    --success-bg: #eaf7ef;
+    --danger: #c0392b;
+    --danger-bg: #fdecea;
+    --warn-bg: #fff8e6;
+    --warn-border: #e6a23c;
+    --text: #1f2937;
+    --muted: #595959;
+    --border: #d6e0ec;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px 16px 56px;
+  }
+
+  .app {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(244, 247, 251, 0.96);
+    backdrop-filter: blur(6px);
+    padding: 12px 4px 14px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #dde6f0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 26px;
+    color: var(--primary);
+  }
+
+  .title-wrap p {
+    margin: 3px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #163b5c; }
+  .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--border); }
+  .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-dark); }
+  .btn-danger { background: #fff; color: var(--danger); border: 2px solid #f2c6c2; }
+  .btn-danger:hover { background: var(--danger-bg); }
+
+  .question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .q-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px 22px;
+    border: 2px solid #e4ecf5;
+    box-shadow: 0 4px 16px rgba(31, 78, 121, 0.06);
+    transition: border-color 0.2s ease;
+  }
+
+  .q-card.is-correct {
+    border-color: var(--success);
+  }
+
+  .q-card.is-wrong {
+    border-color: var(--danger);
+  }
+
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .q-label {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .q-num-pill {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .q-card.is-correct .q-num-pill {
+    background: var(--success);
+  }
+
+  .q-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tr-box {
+    background: #f9fbff;
+    border-left: 4px solid #4a90d9;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #334155;
+  }
+
+  .tr-lang {
+    display: inline-block;
+    width: 30px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .answer-zone {
+    min-height: 68px;
+    background: #f8fafd;
+    border: 2.5px dashed #b9cce2;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .q-card.is-correct .answer-zone {
+    border-style: solid;
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+
+  .q-card.is-wrong .answer-zone {
+    border-style: solid;
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .placeholder {
+    color: #94a3b8;
+    font-size: 16px;
+    padding-left: 4px;
+  }
+
+  .bank-zone {
+    min-height: 62px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 2px;
+  }
+
+  .tile {
+    background: #fff;
+    border: 2px solid #2f5597;
+    color: #111827;
+    font-family: "DFKai-SB", "BiauKai", "PingFang TC", "Microsoft JhengHei", serif;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 3px 0 #c5d6ea;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  .tile:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+  }
+
+  .tile:active { transform: translateY(1px); }
+
+  .tile.in-answer {
+    background: #eef5ff;
+  }
+
+  .tile.punct {
+    border-color: var(--accent);
+    color: #a8501d;
+    padding: 7px 12px;
+  }
+
+  .tile.tile-wrong {
+    border-color: var(--danger);
+    background: #ffe3e0;
+    color: var(--danger);
+    box-shadow: 0 3px 0 #f2b4ae;
+  }
+
+  .tile.tile-ok {
+    border-color: var(--success);
+    background: #dff5e8;
+    color: #14532d;
+    box-shadow: 0 3px 0 #a3d9b8;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    display: none;
+    line-height: 1.5;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-bg); color: var(--success); border: 1.5px solid var(--success); }
+  .feedback.err { background: var(--warn-bg); color: #9a3412; border: 1.5px solid var(--warn-border); }
+
+  .py-line {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 18px;
+    color: #374151;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 640px) {
+    .tile { font-size: 24px; padding: 6px 12px; }
+    .q-card { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>第十課 句子排列練習 (102B)</h1>
+      <p>點擊下方詞卡排入句子，點擊上方詞卡放回詞庫</p>
+    </div>
+    <div class="header-controls">
+      <span class="badge" id="scoreBadge">答對：0 / 9</span>
+      <button class="btn btn-outline" id="toggleTrBtn" type="button">隱藏翻譯</button>
+      <button class="btn btn-primary" id="checkAllBtn" type="button">✓ 檢查全部</button>
+      <button class="btn btn-danger" id="restartBtn" type="button">重新開始</button>
+    </div>
+  </div>
+
+  <div class="question-list" id="questionList"></div>
+</div>
+
+<script>
+  const QUESTIONS = [
+    {
+      tokens: ["聽說", "你", "到", "日本", "去", "了", "。"],
+      pinyin: "Tīngshuō nǐ dào Rìběn qù le.",
+      en: "I heard you went to Japan.",
+      id: "Kudengar kamu pergi ke Jepang.",
+      vi: "Nghe nói bạn đã đi Nhật Bản rồi.",
+      tip: "句型提醒：聽說 ＋ 主語 ＋ 到 ＋ 地方 ＋ 去了。"
+    },
+    {
+      tokens: ["你", "是", "為什麼", "去", "的", "？"],
+      pinyin: "Nǐ shì wèishénme qù de?",
+      en: "Why did you go?",
+      id: "Untuk apa kamu pergi ke sana?",
+      vi: "Bạn đi vì chuyện gì thế?",
+      tip: "句型提醒：主語 ＋ 是 ＋ 為什麼 ＋ V ＋ 的？"
+    },
+    {
+      tokens: ["我", "是", "跟", "兩個朋友", "一塊兒", "去", "的", "。"],
+      pinyin: "Wǒ shì gēn liǎngge péngyǒu yíkuàr qù de.",
+      en: "I went together with two friends.",
+      id: "Saya pergi bersama dua orang teman.",
+      vi: "Tôi đi cùng với hai người bạn.",
+      tip: "句型提醒：主語 ＋ 是 ＋ 跟＋人＋一塊兒 ＋ V ＋ 的。"
+    },
+    {
+      tokens: ["我們", "是", "坐飛機", "去", "的", "。"],
+      pinyin: "Wǒmen shì zuò fēijī qù de.",
+      en: "We went by airplane.",
+      id: "Kami pergi naik pesawat.",
+      vi: "Chúng tôi đi bằng máy bay.",
+      tip: "句型提醒：主語 ＋ 是 ＋ 交通方式 ＋ V ＋ 的。"
+    },
+    {
+      tokens: ["你們", "是", "什麼時候", "回來", "的", "？"],
+      pinyin: "Nǐmen shì shénme shíhòu huílái de?",
+      en: "When did you come back?",
+      id: "Kapan kalian pulang / kembali?",
+      vi: "Các bạn trở về lúc nào thế?",
+      tip: "句型提醒：主語 ＋ 是 ＋ 時間（什麼時候）＋ V ＋ 的？"
+    },
+    {
+      tokens: ["我們", "是", "昨天晚上", "回來", "的", "，", "所以", "現在", "很累", "。"],
+      pinyin: "Wǒmen shì zuótiān wǎnshàng huílái de, suǒyǐ xiànzài hěn lèi.",
+      en: "We came back last night, so we are very tired now.",
+      id: "Kami pulang tadi malam, jadi sekarang sangat lelah.",
+      vi: "Chúng tôi về tối hôm qua, nên bây giờ rất mệt.",
+      tip: "句型提醒：先說「是＋昨天晚上＋回來的」，逗號後接「所以現在很累。」"
+    },
+    {
+      tokens: ["你", "是不是", "坐汽車", "來", "的", "？"],
+      pinyin: "Nǐ shìbúshì zuò qìchē lái de?",
+      en: "Did you come by car?",
+      id: "Apakah kamu datang naik mobil?",
+      vi: "Có phải bạn đến bằng ô tô không?",
+      tip: "句型提醒：主語 ＋ 是不是 ＋ 交通方式 ＋ V ＋ 的？"
+    },
+    {
+      tokens: ["這本書", "是", "誰", "寫", "的", "？"],
+      pinyin: "Zhèběn shū shì shéi xiě de?",
+      en: "Who wrote this book?",
+      id: "Siapa yang menulis buku ini?",
+      vi: "Quyển sách này là do ai viết?",
+      tip: "句型提醒：這本書 ＋ 是 ＋ 誰 ＋ V ＋ 的？"
+    },
+    {
+      tokens: ["我", "不是", "從", "英國", "來", "的", "。"],
+      pinyin: "Wǒ búshì cóng Yīngguó lái de.",
+      en: "I am not from England.",
+      id: "Saya bukan berasal dari Inggris.",
+      vi: "Tôi không phải từ nước Anh đến.",
+      tip: "句型提醒：主語 ＋ 不是 ＋ 從＋地方 ＋ V ＋ 的。"
+    }
+  ];
+
+  const PUNCT = new Set(["。", "？", "，", "！"]);
+  let showTr = true;
+  let state = [];
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (a.length > 1 && a.every((item, idx) => item.origIdx === idx)) {
+      [a[0], a[1]] = [a[1], a[0]];
+    }
+    return a;
+  }
+
+  function initAll() {
+    state = QUESTIONS.map((q) => ({
+      bank: shuffleArray(q.tokens.map((t, idx) => ({ text: t, origIdx: idx }))),
+      answer: [],
+      status: "idle", // idle | correct | wrong
+      feedbackMsg: "",
+      wrongIndices: new Set()
+    }));
+    renderAll();
+  }
+
+  function updateScore() {
+    const okCount = state.filter((s) => s.status === "correct").length;
+    document.getElementById("scoreBadge").textContent = `答對：${okCount} / ${QUESTIONS.length}`;
+  }
+
+  function checkOne(idx) {
+    const q = QUESTIONS[idx];
+    const st = state[idx];
+    st.wrongIndices = new Set();
+
+    if (st.answer.length === 0) {
+      st.status = "wrong";
+      st.feedbackMsg = "⚠️ 還沒開始排喔！請點選下方詞卡。";
+      renderOne(idx);
+      updateScore();
+      return;
+    }
+
+    const userTokens = st.answer.map((x) => x.text);
+    const correctTokens = q.tokens;
+
+    if (userTokens.join("") === correctTokens.join("")) {
+      st.status = "correct";
+      st.feedbackMsg = "🎉 答對了！";
+      renderOne(idx);
+      updateScore();
+      return;
+    }
+
+    // Build specific error reminder
+    st.status = "wrong";
+    let reasons = [];
+
+    if (st.bank.length > 0) {
+      reasons.push(`還有 ${st.bank.length} 張詞卡還沒放進句子裡`);
+    }
+
+    const lastExpected = correctTokens[correctTokens.length - 1];
+    if (userTokens.length === correctTokens.length && userTokens[userTokens.length - 1] !== lastExpected) {
+      reasons.push(`句尾標點「${lastExpected}」應該放在最後面`);
+    }
+
+    let firstWrongPos = -1;
+    for (let i = 0; i < userTokens.length; i++) {
+      if (userTokens[i] !== correctTokens[i]) {
+        st.wrongIndices.add(i);
+        if (firstWrongPos === -1) firstWrongPos = i;
+      }
+    }
+
+    if (firstWrongPos !== -1) {
+      reasons.push(`第 ${firstWrongPos + 1} 個位置排錯了（紅框標記）`);
+    }
+
+    st.feedbackMsg = `💡 提醒：${reasons.join("；")}。\n${q.tip}`;
+    renderOne(idx);
+    updateScore();
+  }
+
+  function clearOne(idx) {
+    const q = QUESTIONS[idx];
+    state[idx] = {
+      bank: shuffleArray(q.tokens.map((t, i) => ({ text: t, origIdx: i }))),
+      answer: [],
+      status: "idle",
+      feedbackMsg: "",
+      wrongIndices: new Set()
+    };
+    renderOne(idx);
+    updateScore();
+  }
+
+  function revealOne(idx) {
+    const q = QUESTIONS[idx];
+    state[idx] = {
+      bank: [],
+      answer: q.tokens.map((t, i) => ({ text: t, origIdx: i })),
+      status: "correct",
+      feedbackMsg: "📖 正確答案：",
+      wrongIndices: new Set()
+    };
+    renderOne(idx);
+    updateScore();
+  }
+
+  function buildCard(idx) {
+    const q = QUESTIONS[idx];
+    const st = state[idx];
+
+    const card = document.createElement("div");
+    card.id = `q-card-${idx}`;
+    card.className = "q-card" + (st.status === "correct" ? " is-correct" : st.status === "wrong" ? " is-wrong" : "");
+
+    // Header row
+    const head = document.createElement("div");
+    head.className = "q-head";
+
+    const label = document.createElement("div");
+    label.className = "q-label";
+    label.innerHTML = `<span class="q-num-pill">${idx + 1}</span> 第 ${idx + 1} 題`;
+
+    const btns = document.createElement("div");
+    btns.className = "q-btns";
+
+    const bCheck = document.createElement("button");
+    bCheck.type = "button";
+    bCheck.className = "btn btn-primary";
+    bCheck.textContent = "✓ 檢查";
+    bCheck.onclick = () => checkOne(idx);
+
+    const bClear = document.createElement("button");
+    bClear.type = "button";
+    bClear.className = "btn btn-outline";
+    bClear.textContent = "↺ 重排";
+    bClear.onclick = () => clearOne(idx);
+
+    btns.append(bCheck, bClear);
+    head.append(label, btns);
+    card.appendChild(head);
+
+    // Translation box
+    const trBox = document.createElement("div");
+    trBox.className = "tr-box" + (showTr ? "" : " hidden");
+    trBox.innerHTML =
+      `<div><span class="tr-lang">EN:</span>${q.en}</div>` +
+      `<div><span class="tr-lang">ID:</span>${q.id}</div>` +
+      `<div><span class="tr-lang">VI:</span>${q.vi}</div>`;
+    card.appendChild(trBox);
+
+    // Answer zone
+    const ansZone = document.createElement("div");
+    ansZone.className = "answer-zone";
+    if (st.answer.length === 0) {
+      const ph = document.createElement("span");
+      ph.className = "placeholder";
+      ph.textContent = "點擊下方詞卡排入這裡…";
+      ansZone.appendChild(ph);
+    } else {
+      st.answer.forEach((item, pos) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        let cls = "tile in-answer";
+        if (PUNCT.has(item.text)) cls += " punct";
+        if (st.status === "correct") cls += " tile-ok";
+        else if (st.wrongIndices.has(pos)) cls += " tile-wrong";
+        el.className = cls;
+        el.textContent = item.text;
+        el.onclick = () => {
+          st.answer.splice(pos, 1);
+          st.bank.push(item);
+          st.status = "idle";
+          st.feedbackMsg = "";
+          st.wrongIndices = new Set();
+          renderOne(idx);
+          updateScore();
+        };
+        ansZone.appendChild(el);
+      });
+    }
+    card.appendChild(ansZone);
+
+    // Word bank zone
+    const bankZone = document.createElement("div");
+    bankZone.className = "bank-zone";
+    st.bank.forEach((item, pos) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "tile" + (PUNCT.has(item.text) ? " punct" : "");
+      el.textContent = item.text;
+      el.onclick = () => {
+        st.bank.splice(pos, 1);
+        st.answer.push(item);
+        st.status = "idle";
+        st.feedbackMsg = "";
+        st.wrongIndices = new Set();
+        renderOne(idx);
+        updateScore();
+      };
+      bankZone.appendChild(el);
+    });
+    card.appendChild(bankZone);
+
+    // Feedback box
+    const fb = document.createElement("div");
+    fb.className = "feedback" + (st.status === "correct" ? " show ok" : st.status === "wrong" ? " show err" : "");
+    if (st.status === "correct") {
+      fb.innerHTML = `<div>${st.feedbackMsg}</div><div class="py-line">${q.pinyin}</div>`;
+    } else if (st.status === "wrong") {
+      fb.innerHTML = st.feedbackMsg.replace(/\n/g, "<br>");
+    }
+    card.appendChild(fb);
+
+    return card;
+  }
+
+  function renderOne(idx) {
+    const oldCard = document.getElementById(`q-card-${idx}`);
+    if (oldCard) {
+      oldCard.replaceWith(buildCard(idx));
+    }
+  }
+
+  function renderAll() {
+    const list = document.getElementById("questionList");
+    list.innerHTML = "";
+    QUESTIONS.forEach((_, idx) => {
+      list.appendChild(buildCard(idx));
+    });
+    updateScore();
+  }
+
+  document.getElementById("toggleTrBtn").addEventListener("click", (e) => {
+    showTr = !showTr;
+    e.target.textContent = showTr ? "隱藏翻譯" : "顯示翻譯";
+    document.querySelectorAll(".tr-box").forEach((el) => {
+      el.classList.toggle("hidden", !showTr);
+    });
+  });
+
+  document.getElementById("checkAllBtn").addEventListener("click", () => {
+    QUESTIONS.forEach((_, idx) => checkOne(idx));
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    if (confirm("確定要重新開始全部題目並重新打亂詞卡嗎？")) {
+      initAll();
+    }
+  });
+
+  // Prevent Space / Enter from accidentally triggering buttons (SOP requirement)
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space" || e.code === "Enter") {
+      e.preventDefault();
+    }
+  });
+
+  initAll();
+</script>
+</body>
+</html>
